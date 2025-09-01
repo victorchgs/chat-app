@@ -1,5 +1,5 @@
-module.exports = function (api) {
-  api.cache(true);
+module.exports = (api) => {
+  api.cache(true)
 
   return {
     presets: [
@@ -26,5 +26,5 @@ module.exports = function (api) {
       ],
       'react-native-reanimated/plugin',
     ],
-  };
-};
+  }
+}
