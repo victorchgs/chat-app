@@ -4,7 +4,6 @@ import { Stack, useRouter, useSegments } from 'expo-router'
 import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen'
 import { useEffect } from 'react'
 import { StatusBar } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider'
 import '@/global.css'
@@ -38,9 +37,7 @@ export default function RootLayout() {
     <AuthContextProvider>
       <GluestackUIProvider mode="light">
         <StatusBar barStyle="dark-content" />
-        <SafeAreaView className="flex-1">
-          <RootLayoutNav />
-        </SafeAreaView>
+        <RootLayoutNav />
       </GluestackUIProvider>
     </AuthContextProvider>
   )

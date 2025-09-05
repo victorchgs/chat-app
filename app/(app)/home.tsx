@@ -1,21 +1,38 @@
+import { useEffect, useState } from 'react'
+
+import { ChatList } from '@/components/chat-list'
 import { Box } from '@/components/ui/box'
-import { Button, ButtonText } from '@/components/ui/button'
-import { Text } from '@/components/ui/text'
+import { Center } from '@/components/ui/center'
+import { Spinner } from '@/components/ui/spinner'
 import { useAuth } from '@/context/auth-context'
+import { type DbUser, getUsers } from '@/services/getUsers'
 
 export default function Home() {
-  const { logout } = useAuth()
+  const [users, setUsers] = useState<DbUser[]>([])
 
-  const handleLogout = async () => {
-    await logout()
-  }
+  const { currentUser } = useAuth()
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      if (currentUser?.uid) {
+        const data = await getUsers({ currentUserUid: currentUser?.uid })
+
+        setUsers(data)
+      }
+    }
+
+    fetchUsers()
+  }, [currentUser?.uid])
 
   return (
-    <Box>
-      <Text>Home</Text>
-      <Button onPress={handleLogout}>
-        <ButtonText>Sair</ButtonText>
-      </Button>
+    <Box className="flex-1 bg-slate-50">
+      {users.length > 0 ? (
+        <ChatList users={users} />
+      ) : (
+        <Center className="flex-1">
+          <Spinner className="text-secondary-500" size="large" />
+        </Center>
+      )}
     </Box>
   )
 }
