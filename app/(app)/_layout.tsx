@@ -6,7 +6,7 @@ export default function Layout() {
   return (
     <Stack>
       <Stack.Screen name="home" options={{ header: () => <HomeHeader /> }} />
-      <Stack.Screen name="chat-room" options={{ headerShown: false }} />
+      <Stack.Screen name="chat-room" />
     </Stack>
   )
 }

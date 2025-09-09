@@ -1,28 +1,38 @@
 import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 
 const IS_IOS = Platform.OS === 'ios'
 
 type CustomKeyboardViewProps = {
   children: React.ReactNode
+  inChat: boolean
 }
 
-export function CustomKeyboardView({ children }: CustomKeyboardViewProps) {
+export function CustomKeyboardView({
+  children,
+  inChat,
+}: CustomKeyboardViewProps) {
+  let kavConfig = {}
+  let scrollViewCondfig = {}
+
+  if (inChat) {
+    kavConfig = { keyboardVerticalOffset: 90 }
+    scrollViewCondfig = { contentContainerStyle: { flex: 1 } }
+  }
+
   return (
-    <SafeAreaView className="bg-slate-50" style={{ flex: 1 }}>
-      <KeyboardAvoidingView
-        behavior={IS_IOS ? 'padding' : 'height'}
-        className="px-12"
+    <KeyboardAvoidingView
+      behavior={IS_IOS ? 'padding' : 'height'}
+      {...kavConfig}
+      style={{ flex: 1 }}
+    >
+      <ScrollView
+        bounces={false}
+        {...scrollViewCondfig}
+        showsVerticalScrollIndicator={false}
         style={{ flex: 1 }}
       >
-        <ScrollView
-          bounces={false}
-          showsVerticalScrollIndicator={false}
-          style={{ flex: 1 }}
-        >
-          {children}
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        {children}
+      </ScrollView>
+    </KeyboardAvoidingView>
   )
 }

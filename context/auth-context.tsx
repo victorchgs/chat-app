@@ -10,7 +10,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 
 import { auth, db } from '@/firebaseConfig'
 
-type AppUser = User & {
+export type AppUser = User & {
   username?: string
   profileUrl?: string
 }
