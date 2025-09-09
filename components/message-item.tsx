@@ -1,10 +1,11 @@
 import { Box } from '@/components/ui/box'
 import { Text } from '@/components/ui/text'
 import type { AppUser } from '@/context/auth-context'
+import type { Message } from './chat-item'
 
 type MessageItemProps = {
-  message: never
-  currentUser: AppUser
+  message: Message
+  currentUser: AppUser | null
 }
 
 export function MessageItem({ message, currentUser }: MessageItemProps) {

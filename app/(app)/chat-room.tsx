@@ -10,8 +10,8 @@ import {
   Timestamp,
 } from 'firebase/firestore'
 import { Send } from 'lucide-react-native'
-import { useEffect, useState } from 'react'
-import { Alert } from 'react-native'
+import { useEffect, useRef, useState } from 'react'
+import { Alert, Keyboard } from 'react-native'
 
 import { ChatRoomHeader } from '@/components/chat-room-header'
 import { CustomKeyboardView } from '@/components/custom-keyboard-view'
@@ -23,11 +23,12 @@ import { Pressable } from '@/components/ui/pressable'
 import { useAuth } from '@/context/auth-context'
 import { db } from '@/firebaseConfig'
 import type { DbUser } from '@/services/getUsers'
-import { getRoomId } from '@/utils/getRoomId'
+import { getRoomId } from '@/utils/get-room-id'
 
 export default function ChatRoom() {
   const [messages, setMessages] = useState([])
   const [text, setText] = useState('')
+  const scrollViewRef = useRef(null)
 
   const item = useLocalSearchParams() as DbUser
   const router = useRouter()
@@ -57,6 +58,12 @@ export default function ChatRoom() {
     } catch (error) {
       Alert.alert('Message', (error as Error).message)
     }
+  }
+
+  const updateScrollView = () => {
+    setTimeout(() => {
+      scrollViewRef?.current?.scrollToEnd({ animated: true })
+    }, 100)
   }
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: <must be runned only once>
@@ -92,6 +99,21 @@ export default function ChatRoom() {
     }
   }, [])
 
+  useEffect(() => {
+    updateScrollView()
+  }, [messages])
+
+  useEffect(() => {
+    const KeyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      updateScrollView
+    )
+
+    return () => {
+      KeyboardDidShowListener.remove()
+    }
+  }, [])
+
   return (
     <CustomKeyboardView inChat={true}>
       <Box className="flex-1">
@@ -99,7 +121,11 @@ export default function ChatRoom() {
         <Divider />
         <Box className="flex-1 justify-between overflow-visible">
           <Box className="flex-1">
-            <MessagesList currentUser={currentUser} messages={messages} />
+            <MessagesList
+              currentUser={currentUser}
+              messages={messages}
+              scrollViewRef={scrollViewRef}
+            />
           </Box>
           <Box className="mx-3 mb-8">
             <Input className="rounded-full" size="xl">

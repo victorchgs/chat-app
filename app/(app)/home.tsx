@@ -15,19 +15,19 @@ export default function Home() {
   useEffect(() => {
     const fetchUsers = async () => {
       if (currentUser?.uid) {
-        const data = await getUsers({ currentUserUid: currentUser?.uid })
+        const data = await getUsers({ currentUserUid: currentUser.uid })
 
         setUsers(data)
       }
     }
 
     fetchUsers()
-  }, [currentUser?.uid])
+  }, [currentUser])
 
   return (
     <Box className="flex-1 bg-slate-50">
       {users.length > 0 ? (
-        <ChatList users={users} />
+        <ChatList currentUser={currentUser} users={users} />
       ) : (
         <Center className="flex-1">
           <Spinner className="text-secondary-500" size="large" />
